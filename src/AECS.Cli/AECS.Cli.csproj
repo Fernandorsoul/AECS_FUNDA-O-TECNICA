@@ -11,6 +11,12 @@
     <TargetFramework>net8.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <Version>0.1.0</Version>
+    <AssemblyName>aecs</AssemblyName>
+    <RootNamespace>AECS.Cli</RootNamespace>
+    <Description>AECS — Agentic Engineering Control System CLI</Description>
+    <Authors>Fernando Ramos</Authors>
+    <Copyright>Copyright © 2026 RSoul Factory</Copyright>
   </PropertyGroup>
 
 </Project>
