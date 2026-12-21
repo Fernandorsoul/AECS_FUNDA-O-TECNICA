@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Reflection;
 using System.Security.Cryptography;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -26,6 +27,18 @@ using AECS.Infrastructure.AgentRuntime;
 using AECS.Infrastructure.Cryptography;
 using AECS.Infrastructure.Processes;
 using AECS.Infrastructure.Repositories;
+
+// Handle --version / -v before anything else
+if (args.Length == 1 && args[0] is "--version" or "-v")
+{
+    var assembly = typeof(Program).Assembly;
+    var version = assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()
+        ?.InformationalVersion
+        ?? assembly.GetName().Version?.ToString()
+        ?? "unknown";
+    Console.WriteLine($"aecs {version}");
+    return 0;
+}
 
 // Load .env file if present
 LoadEnvFile();
