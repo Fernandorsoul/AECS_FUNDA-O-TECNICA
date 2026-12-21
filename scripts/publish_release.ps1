@@ -15,13 +15,18 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
-$ProjectRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
-if (-not $ProjectRoot) { $ProjectRoot = (Get-Location).Path }
+if ($PSScriptRoot) {
+    $ProjectRoot = Split-Path -Parent $PSScriptRoot
+} else {
+    $ProjectRoot = (Get-Location).Path
+}
 
 $CliProject = Join-Path $ProjectRoot "src\AECS.Cli\AECS.Cli.csproj"
 $Version = "0.1.0"
-$SHA = (git -C $ProjectRoot rev-parse --short HEAD 2>$null) ?? "unknown"
-$FullSHA = (git -C $ProjectRoot rev-parse HEAD 2>$null) ?? "unknown"
+$SHA = git -C $ProjectRoot rev-parse --short HEAD 2>$null
+if (-not $SHA) { $SHA = "unknown" }
+$FullSHA = git -C $ProjectRoot rev-parse HEAD 2>$null
+if (-not $FullSHA) { $FullSHA = "unknown" }
 $BuildDate = Get-Date -Format "yyyy-MM-dd"
 
 Write-Host "=== AECS Release Build ===" -ForegroundColor Cyan
@@ -93,7 +98,7 @@ $manifest = @{
     shortSha      = $SHA
     runtime       = $Runtime
     buildDate     = $BuildDate
-    dotnetSdk     = (dotnet --version 2>$null) ?? "unknown"
+    dotnetSdk     = $(try { dotnet --version 2>$null } catch { "unknown" })
     targetFramework = "net8.0"
     fileCount     = $files.Count
     totalSizeBytes = ($files | Measure-Object -Property Length -Sum).Sum

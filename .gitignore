@@ -69,3 +69,6 @@ coverage/
 # Local repositories used for demos and experiments
 /real-world-demo/
 sample/
+
+# Release output
+/release/
